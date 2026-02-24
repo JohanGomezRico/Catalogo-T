@@ -30,13 +30,18 @@
 </ul>
         </aside>
 
-        <section class="catalogo" id="contenedor-productos">
+ <section class="catalogo" id="contenedor-productos">
             </section>
 
         <aside class="carrito-panel" id="carrito-panel">
-            <h2>Tu Carrito</h2>
+            <div class="carrito-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                <h2 style="margin: 0;">Tu Carrito</h2>
+                <button id="btn-cerrar-modal" style="background:#f0f0f0; border:none; font-size:1.5rem; width:35px; height:35px; border-radius:50%; cursor:pointer; color:#333; display:flex; align-items:center; justify-content:center; line-height: 1;">✕</button>
+            </div>
+
             <div id="items-carrito">
                 </div>
+
             <div class="carrito-resumen">
                 <p>Total: $<span id="total-carrito">0</span></p>
                 <button id="vaciar-carrito" class="btn-vaciar">Vaciar Carrito</button>

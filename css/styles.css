@@ -89,6 +89,57 @@ header {
     font-weight: bold;
 }
 
+/* Clase para mostrar el carrito en móvil */
+.carrito-visible {
+    display: block !important;
+    position: fixed;
+    top: 70px;
+    right: 10px;
+    z-index: 2000;
+    width: 95%;
+}
+
+/* Contenedor de los botones +/- */
+.controles-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+    background: #f8f9fa;
+    padding: 5px 10px;
+    border-radius: 20px;
+    width: fit-content;
+}
+
+/* Estilo de los botones redondos */
+.btn-qty {
+    background-color: var(--blanco);
+    border: 1px solid #ddd;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    line-height: 0;
+}
+
+.btn-qty:hover {
+    background-color: var(--secundario);
+    color: white;
+    border-color: var(--secundario);
+}
+
+.qty-num {
+    font-weight: bold;
+    font-size: 1rem;
+    min-width: 20px;
+    text-align: center;
+}
+
 /* --- LAYOUT PRINCIPAL --- */
 .contenedor-principal {
     max-width: 1550px;
@@ -321,14 +372,38 @@ header {
 }
 
 /* --- RESPONSIVE --- */
+/* --- COMPORTAMIENTO DEL CARRITO EMERGENTE (MODAL) --- */
 @media (max-width: 1100px) {
-    .contenedor-principal {
-        grid-template-columns: 200px 1fr;
-    }
+    /* 1. Ocultamos el panel por defecto y lo preparamos como ventana */
     .carrito-panel {
-        grid-column: 1 / -1;
-        position: static;
-        margin-top: 20px;
+        display: none; 
+        position: fixed; /* Se queda fijo en la pantalla */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.9); /* Centrado y un poco más pequeño al inicio */
+        
+        width: 90%; 
+        max-width: 450px;
+        max-height: 80vh; 
+        overflow-y: auto; 
+        
+        background-color: var(--blanco);
+        z-index: 5000; /* Por encima de todo el contenido */
+        padding: 25px;
+        border-radius: 15px;
+        
+        /* Efecto de fondo oscuro: Una sombra inmensa que cubre toda la web */
+        box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.7), 
+                    0 15px 35px rgba(0,0,0,0.3);
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+
+    /* 2. Cuando el JS añade la clase, lo mostramos con animación */
+    .carrito-panel.carrito-visible {
+        display: block !important;
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
     }
 }
 
@@ -336,9 +411,23 @@ header {
     .contenedor-principal {
         grid-template-columns: 1fr;
     }
+    
     .sidebar {
-        display: none;
+        display: block;      
+        position: static;    
+        margin-bottom: 20px;
+        width: 100%;
     }
+
+    #lista-categorias {
+        display: flex;       
+        flex-wrap: wrap;     
+        gap: 10px;
+        justify-content: center;
+    }
+}
+
+
     header {
         flex-wrap: wrap;
         gap: 10px;
@@ -347,4 +436,3 @@ header {
         order: 3;
         flex: 1 1 100%;
     }
-}

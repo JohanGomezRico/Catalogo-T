@@ -9,6 +9,10 @@ const contadorCarrito = document.getElementById('contador-carrito');
 const btnVaciar = document.getElementById('vaciar-carrito');
 const inputBusqueda = document.getElementById('input-busqueda');
 
+// NUEVOS SELECTORES PARA EL PANEL INTERACTIVO
+const iconoCarrito = document.getElementById('ver-carrito');
+const panelCarrito = document.getElementById('carrito-panel');
+
 // --- 3. Funciones de Renderizado ---
 
 // Dibujar los productos en el catálogo
@@ -35,7 +39,7 @@ function renderizarProductos(lista) {
     });
 }
 
-// Dibujar el carrito a la derecha
+// Dibujar el carrito a la derecha (Actualizado con botones +/-)
 function actualizarInterfazCarrito() {
     // Guardar en LocalStorage
     localStorage.setItem('carrito', JSON.stringify(carrito));
@@ -49,10 +53,16 @@ function actualizarInterfazCarrito() {
         carrito.forEach(item => {
             const div = document.createElement('div');
             div.className = 'item-carrito';
+            // Se añaden botones de + y - para control de cantidad
             div.innerHTML = `
                 <div class="item-info">
                     <strong>${item.nombre}</strong>
-                    <p>${item.cantidad} x $${item.precio.toLocaleString()}</p>
+                    <div class="controles-cantidad">
+                        <button onclick="manejadorDisminuir(${item.id})" class="btn-qty">-</button>
+                        <span class="qty-num">${item.cantidad}</span>
+                        <button onclick="manejadorAgregar(${item.id})" class="btn-qty">+</button>
+                    </div>
+                    <p>$${(item.precio * item.cantidad).toLocaleString()}</p>
                 </div>
                 <button class="btn-quitar" onclick="manejadorQuitar(${item.id})">✕</button>
             `;
@@ -67,16 +77,41 @@ function actualizarInterfazCarrito() {
 
 // --- 4. Manejadores de Eventos (Handlers) ---
 
-// Función para el botón "Agregar"
+// NUEVO: Abrir/Cerrar carrito al hacer clic en el icono superior
+iconoCarrito.addEventListener('click', () => {
+    panelCarrito.classList.toggle('carrito-visible');
+});
+
+// Cerrar el modal al hacer clic en la X
+const btnCerrarModal = document.getElementById('btn-cerrar-modal');
+if (btnCerrarModal) {
+    btnCerrarModal.addEventListener('click', () => {
+        panelCarrito.classList.remove('carrito-visible');
+    });
+}
+
+// Opcional: Cerrar el modal si el usuario hace clic en el fondo oscuro
+window.addEventListener('click', (e) => {
+    if (e.target === panelCarrito) {
+        panelCarrito.classList.remove('carrito-visible');
+    }
+});
+// Función para el botón "Agregar" / "+"
 window.manejadorAgregar = (id) => {
     const producto = productos.find(p => p.id === id);
-    carrito = agregarAlCarrito(carrito, producto); // Usamos la lógica de logica.js
+    carrito = agregarAlCarrito(carrito, producto); // Lógica de logica.js
+    actualizarInterfazCarrito();
+};
+
+// NUEVO: Función para el botón "-"
+window.manejadorDisminuir = (id) => {
+    carrito = disminuirCantidad(carrito, id); // Lógica que añadiste a logica.js
     actualizarInterfazCarrito();
 };
 
 // Función para el botón "X" (Quitar)
 window.manejadorQuitar = (id) => {
-    carrito = eliminarDelCarrito(carrito, id); // Usamos la lógica de logica.js
+    carrito = eliminarDelCarrito(carrito, id); // Lógica de logica.js
     actualizarInterfazCarrito();
 };
 
@@ -96,6 +131,8 @@ document.querySelector('.btn-comprar').addEventListener('click', () => {
     }
     alert(`¡Gracias por tu compra! Total: $${calcularTotal(carrito).toLocaleString()}`);
     carrito = [];
+    // Cerramos el panel al finalizar la compra para mejorar UX
+    panelCarrito.classList.remove('carrito-visible');
     actualizarInterfazCarrito();
 });
 
@@ -109,7 +146,6 @@ inputBusqueda.addEventListener('input', (e) => {
 // Categorías (Sidebar)
 document.querySelectorAll('#lista-categorias li').forEach(li => {
     li.addEventListener('click', () => {
-        // Quitar clase activa de otros
         document.querySelectorAll('#lista-categorias li').forEach(l => l.classList.remove('active'));
         li.classList.add('active');
         

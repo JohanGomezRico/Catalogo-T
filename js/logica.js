@@ -13,6 +13,20 @@ const agregarAlCarrito = (carrito, producto) => {
     return [...carrito, { ...producto, cantidad: 1 }];
 };
 
+// --- NUEVA FUNCIÓN: Disminuir cantidad ---
+const disminuirCantidad = (carrito, id) => {
+    const item = carrito.find(p => p.id === id);
+    
+    // Si el producto tiene más de 1, restamos una unidad
+    if (item && item.cantidad > 1) {
+        return carrito.map(p => 
+            p.id === id ? { ...p, cantidad: p.cantidad - 1 } : p
+        );
+    }
+    // Si la cantidad es 1 y le dan a "-", lo eliminamos completamente
+    return eliminarDelCarrito(carrito, id);
+};
+
 // Eliminar del carrito
 const eliminarDelCarrito = (carrito, id) => {
     return carrito.filter(item => item.id !== id);
@@ -32,16 +46,13 @@ const filtrarProductos = (productos, termino, categoria) => {
     });
 };
 
-// Exportar para las pruebas (solo si usas Node/Jest)
-// module.exports = { agregarAlCarrito, eliminarDelCarrito, calcularTotal };
-
-// Al final de js/logica.js
 // Exportar para las pruebas (solo si estamos en entorno Node/Jest)
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = { 
         agregarAlCarrito, 
         eliminarDelCarrito, 
         calcularTotal, 
-        filtrarProductos 
+        filtrarProductos,
+        disminuirCantidad // <--- Agregado a la exportación
     };
 }
