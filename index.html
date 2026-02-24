@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaStore | Tu Tienda Online</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">MegaStore</div>
+        <div class="busqueda-container">
+            <input type="text" id="input-busqueda" placeholder="Buscar productos, marcas y más...">
+            <button id="btn-buscar">🔍</button>
+        </div>
+        <div class="cart-icon" id="ver-carrito">
+            🛒 <span id="contador-carrito">0</span>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+        <aside class="sidebar">
+            <h3>Categorías</h3>
+<ul id="lista-categorias">
+    <li data-categoria="todos" class="active">🏠 Todos</li>
+    <li data-categoria="Anime">🏮 Anime</li>
+    <li data-categoria="Tecnología">💻 Tecnología</li>
+    <li data-categoria="Motos">🏍️ Motos</li>
+    <li data-categoria="Series">📺 Series</li>
+</ul>
+        </aside>
+
+        <section class="catalogo" id="contenedor-productos">
+            </section>
+
+        <aside class="carrito-panel" id="carrito-panel">
+            <h2>Tu Carrito</h2>
+            <div id="items-carrito">
+                </div>
+            <div class="carrito-resumen">
+                <p>Total: $<span id="total-carrito">0</span></p>
+                <button id="vaciar-carrito" class="btn-vaciar">Vaciar Carrito</button>
+                <button class="btn-comprar">Finalizar Compra</button>
+            </div>
+        </aside>
+    </main>
+
+    <script src="js/datos.js"></script>
+    <script src="js/logica.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
